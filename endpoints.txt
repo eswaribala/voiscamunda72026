@@ -1,0 +1,2 @@
+#history endpoint
+http://localhost:7070/engine-rest/history/process-instance?finished=true
