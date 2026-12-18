@@ -39,7 +39,7 @@ public class SimActivationController {
         ProcessInstance processInstance = runtimeService.startProcessInstanceByKey("Process_SIM_Activation", requestId, variables);
         Map<String,Object> response = new HashMap<>();
         response.put("requestId", requestId);
-        response.put("businessKey", "requestId");
+        response.put("businessKey", requestId);
         response.put("processInstanceId", processInstance.getProcessInstanceId());
         response.put("message", "SIM Activation process started successfully");
         return response;
