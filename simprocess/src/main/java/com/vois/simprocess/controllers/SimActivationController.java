@@ -4,6 +4,7 @@ import com.github.javafaker.Faker;
 import com.vois.simprocess.dtos.SIMRequest;
 import org.camunda.bpm.engine.RuntimeService;
 import org.camunda.bpm.engine.runtime.ProcessInstance;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -24,6 +25,7 @@ public class SimActivationController {
         this.faker = new Faker();
     }
 
+    @PostMapping("/v1.0")
     public Map<String,Object> activateSim(@RequestBody SIMRequest request) {
         Map<String,Object> variables = new HashMap<>();
         String requestId = "SIM_"+ UUID.randomUUID().toString();
