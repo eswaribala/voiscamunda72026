@@ -18,7 +18,7 @@ import java.util.UUID;
 public class SimActivationController {
 
     private final RuntimeService runtimeService;
-    private Faker faker;
+    private final Faker faker;
 
     public SimActivationController(RuntimeService runtimeService) {
         this.runtimeService = runtimeService;
@@ -28,7 +28,7 @@ public class SimActivationController {
     @PostMapping("/v1.0")
     public Map<String,Object> activateSim(@RequestBody SIMRequest request) {
         Map<String,Object> variables = new HashMap<>();
-        String requestId = "SIM_"+ UUID.randomUUID().toString();
+        String requestId = "SIM_"+ UUID.randomUUID();
         variables.put("customerId", request.adharNumber());
         variables.put("customerName", request.customerName());
         variables.put("simNumber", faker.number().digits(10));
