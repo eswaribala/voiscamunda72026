@@ -82,14 +82,14 @@
       <bpmn:incoming>Flow_1evisv0</bpmn:incoming>
       <bpmn:outgoing>Flow_1yfved6</bpmn:outgoing>
     </bpmn:manualTask>
-    <bpmn:userTask id="Activity_1obhauc" name="Confirm SIM Issued or Not" camunda:formKey="embedded:/forms/simissueconfirmation.html">
+    <bpmn:userTask id="Activity_1obhauc" name="Confirm SIM Issued or Not" camunda:formKey="embedded:/forms/simissueconfirmation.html" camunda:assignee="demo">
       <bpmn:incoming>Flow_1yfved6</bpmn:incoming>
       <bpmn:outgoing>Flow_0o2pjtk</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:boundaryEvent id="Event_050b0pv" cancelActivity="false" attachedToRef="Activity_1obhauc">
       <bpmn:outgoing>Flow_1ppf9q2</bpmn:outgoing>
       <bpmn:timerEventDefinition id="TimerEventDefinition_04u8drl">
-        <bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R3PT1M</bpmn:timeCycle>
+        <bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R3/PT1M</bpmn:timeCycle>
       </bpmn:timerEventDefinition>
     </bpmn:boundaryEvent>
     <bpmn:boundaryEvent id="Event_14xtq1b" attachedToRef="Activity_1obhauc">
