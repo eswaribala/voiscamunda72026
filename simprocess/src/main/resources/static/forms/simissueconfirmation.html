@@ -1,0 +1,237 @@
+<!--
+You can use this form through Camunda Tasklist
+by setting the formKey of a BPMN Start Event to:
+embedded:/forms/simactivationapprovalrequest.html
+-->
+
+<form role="form" name="simApprovalForm">
+
+    <style>
+        .sim-card {
+            max-width: 850px;
+            margin: 15px auto;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .sim-header {
+            background: #e60000;
+            color: white;
+            padding: 22px;
+        }
+
+        .sim-header h2 {
+            margin: 0 0 8px;
+            color: white;
+        }
+
+        .sim-body {
+            padding: 25px;
+        }
+
+        .sim-section {
+            color: #e60000;
+            font-size: 17px;
+            font-weight: bold;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .sim-field {
+            margin-bottom: 18px;
+        }
+
+        .sim-field label {
+            display: block;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 7px;
+        }
+
+        .sim-field input,
+        .sim-field select,
+        .sim-field textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .sim-field input[readonly] {
+            background: #f2f4f7;
+            color: #444;
+        }
+
+        .sim-field textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .sim-info {
+            background: #eef5ff;
+            border-left: 4px solid #1976d2;
+            padding: 15px;
+            color: #333;
+            border-radius: 4px;
+        }
+
+        .sim-required {
+            color: #e60000;
+        }
+
+        @media (max-width: 600px) {
+            .sim-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <div class="sim-card">
+
+        <div class="sim-header">
+            <h2>Vodafone SIM Issue Confirmation</h2>
+            SIM Issue Confirmation Form
+        </div>
+
+        <div class="sim-body">
+
+            <div class="sim-section">
+                Customer Information
+            </div>
+
+            <div class="sim-grid">
+
+                <div class="sim-field">
+                    <label>Request ID</label>
+                    <input type="text"
+                           cam-variable-name="requestId"
+                           cam-variable-type="String"
+                           readonly>
+                </div>
+
+                <div class="sim-field">
+                    <label>Customer ID</label>
+                    <input type="text"
+                           cam-variable-name="customerId"
+                           cam-variable-type="String"
+                           readonly>
+                </div>
+
+                <div class="sim-field">
+                    <label>Customer Name</label>
+                    <input type="text"
+                           cam-variable-name="customerName"
+                           cam-variable-type="String"
+                           readonly>
+                </div>
+
+                <div class="sim-field">
+                    <label>Mobile Number</label>
+                    <input type="text"
+                           cam-variable-name="mobileNo"
+                           cam-variable-type="String"
+                           readonly>
+                </div>
+
+                <div class="sim-field">
+                    <label>SIM Number (ICCID)</label>
+                    <input type="text"
+                           cam-variable-name="simNumber"
+                           cam-variable-type="String"
+                           readonly>
+                </div>
+
+                <div class="sim-field">
+                    <label>Connection Type</label>
+                    <input type="text"
+                           cam-variable-name="activationPlan"
+                           cam-variable-type="String"
+                           readonly>
+                </div>
+
+            </div>
+
+            <div class="sim-section">
+                Confirmation Information
+            </div>
+
+            <div class="sim-field">
+                <label>
+                    Issue Officer
+                    <span class="sim-required">*</span>
+                </label>
+
+                <input type="text"
+                       cam-variable-name="issuedBy"
+                       cam-variable-type="String"
+                       placeholder="Enter officer name"
+                       required>
+            </div>
+
+            <div class="sim-field">
+
+                <label>
+                    Issue Decision
+                    <span class="sim-required">*</span>
+                </label>
+
+                <select cam-variable-name="issueStatus"
+                        cam-variable-type="String"
+                        required>
+
+                    <option value="">
+                        Select Decision
+                    </option>
+
+                    <option value="Issued">
+                        Approve Request
+                    </option>
+
+                    <option value="Not Issued">
+                        Reject Request
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="sim-field">
+
+                <label>
+                    Issue Remarks
+                    <span class="sim-required">*</span>
+                </label>
+
+                <textarea
+                        cam-variable-name="issueRemarks"
+                        cam-variable-type="String"
+                        placeholder="Enter issue or rejection reason"
+                        required>
+                </textarea>
+
+            </div>
+
+            <div class="sim-info">
+                Review the customer details, select your
+                decision and click Complete in Camunda
+                Tasklist to continue the workflow.
+            </div>
+
+        </div>
+
+    </div>
+
+</form>
