@@ -1,5 +1,8 @@
 package com.vois.orderprocess.domain.model;
 
+import lombok.Data;
+
+
 public record Order(long orderId, String customerId, String customerName, String productId, String productName, double price, int quantity) {
 
          public Order{
