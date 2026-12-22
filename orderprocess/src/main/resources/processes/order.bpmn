@@ -10,7 +10,7 @@
       <bpmn:incoming>Flow_1h721p6</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Flow_1h721p6" sourceRef="Activity_0m9g3ed" targetRef="Event_1ac8xq9" />
-    <bpmn:userTask id="Activity_1a4vool" name="Add Order" camunda:assignee="demo">
+    <bpmn:userTask id="Activity_1a4vool" name="Add Order" camunda:formKey="embedded:/forms/add-order.html" camunda:assignee="demo">
       <bpmn:incoming>Flow_0zk8yc0</bpmn:incoming>
       <bpmn:outgoing>Flow_0uziulc</bpmn:outgoing>
     </bpmn:userTask>
