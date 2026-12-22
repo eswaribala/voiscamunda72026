@@ -18,17 +18,17 @@ public class SaveOrderDelegate implements JavaDelegate {
     public void execute(DelegateExecution execution) throws Exception {
 
         log.info("Saving Order");
-        long orderId =Long.parseLong((String)execution.getVariable("orderId"));
+        long orderId =((Number)execution.getVariable("orderId")).longValue();
         String customerId = (String) execution.getVariable("customerId");
         String customerName = (String) execution.getVariable("customerName");
         String productId = (String) execution.getVariable("productId");
         String productName = (String) execution.getVariable("productName");
-        Double price = (Double) execution.getVariable("price");
-        Integer quantity = (Integer) execution.getVariable("quantity");
+        double price = ((Number) execution.getVariable("price")).doubleValue();
+        int quantity = ((Number) execution.getVariable("quantity")).intValue();
 
         Order order=new Order(orderId,customerId,customerName,productId,productName,price,quantity);
          Order savedOrder= saveOrderUseCase.saveOrder(order);
-         execution.setVariable("savedOrder",savedOrder);
+         execution.setVariable("orderId",savedOrder.orderId());
          execution.setVariable("status","Order Saved");
          log.info("Order Saved Successfully with Order Id {}",savedOrder.orderId());
     }

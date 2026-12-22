@@ -20,7 +20,7 @@ public class OrderPersistenceAdapter implements OrderRepositoryPort {
         orderEntity.setProductName(order.productName());
         orderEntity.setPrice(order.price());
         orderEntity.setQuantity(order.quantity());
-         this.orderJpaRepository.save(orderEntity);
+         this.orderJpaRepository.saveAndFlush(orderEntity);
         return order;
     }
 }
