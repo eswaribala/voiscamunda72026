@@ -16,8 +16,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class OrderEntity {
     @Id
-    @Column(name="order_id",length=50)
-    String orderId;
+    @Column(name="order_id")
+    long orderId;
     @Column(name="customer_id",length=50)
     String customerId;
     @Column(name="customer_name",length=100)
