@@ -112,7 +112,7 @@
     <bpmn:boundaryEvent id="Event_1f3ugrj" attachedToRef="Activity_0i4tqmm">
       <bpmn:compensateEventDefinition id="CompensateEventDefinition_0vgurjr" />
     </bpmn:boundaryEvent>
-    <bpmn:serviceTask id="Activity_1z0phil" name="Cancel Order" isForCompensation="true" camunda:delegateExpression="${cancelorder}" />
+    <bpmn:serviceTask id="Activity_1z0phil" name="Cancel Order" isForCompensation="true" camunda:delegateExpression="${cancelOrderDelegate}" />
     <bpmn:sequenceFlow id="Flow_0d0bgzw" sourceRef="Activity_0m9g3ed" targetRef="Activity_0i4tqmm" />
     <bpmn:sequenceFlow id="Flow_1cp1wuw" name="Quantity Less than 3" sourceRef="Gateway_115brwh" targetRef="Activity_0m9g3ed">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${quantity&lt;3}</bpmn:conditionExpression>
