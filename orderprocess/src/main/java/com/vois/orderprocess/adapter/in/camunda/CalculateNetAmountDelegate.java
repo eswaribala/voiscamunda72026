@@ -10,9 +10,9 @@ import org.springframework.stereotype.Component;
 public class CalculateNetAmountDelegate implements JavaDelegate {
     @Override
     public void execute(DelegateExecution execution) throws Exception {
-        Double orderAmount = (Double) execution.getVariable("orderAmount");
-        Double discount = (Double) execution.getVariable("discount");
-        Double netAmount = orderAmount - (orderAmount * discount / 100);
+        Number orderAmount = (Number) execution.getVariable("orderAmount");
+        Number discount = (Number) execution.getVariable("discount");
+        double netAmount = orderAmount.doubleValue() - (orderAmount.doubleValue() * discount.doubleValue() / 100);
         execution.setVariable("netAmount", netAmount);
         log.info("Calculated Net Amount: {}", netAmount);
     }

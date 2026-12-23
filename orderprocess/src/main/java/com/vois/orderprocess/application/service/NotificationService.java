@@ -14,12 +14,12 @@ public class NotificationService implements SendNotificationUseCase {
     
 
     @Override
-    public void sendSuccess(long orderId) {
-        notificationPort.sendSuccess(new Notification(orderId, "Transaction Success"));
+    public void sendSuccess(long orderId,String processInstanceId) {
+        notificationPort.sendSuccess(new Notification(orderId, "Transaction Success",processInstanceId));
     }
 
     @Override
-    public void sendCancellation(long orderId) {
-        notificationPort.sendCancellation(new Notification(orderId, "Transaction Cancelled"));
+    public void sendCancellation(long orderId,String processInstanceId) {
+        notificationPort.sendCancellation(new Notification(orderId, "Transaction Cancelled",processInstanceId));
     }
 }

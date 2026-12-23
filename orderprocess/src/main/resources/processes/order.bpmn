@@ -48,7 +48,7 @@
       </bpmn:endEvent>
       <bpmn:endEvent id="Event_086kh5e" name="Transaction Successful">
         <bpmn:incoming>Flow_0sub5hk</bpmn:incoming>
-        <bpmn:messageEventDefinition id="MessageEventDefinition_0k9vzh8" messageRef="Message_35pptt1" camunda:expression="${notificationService.sendSuccess(orderId)}" />
+        <bpmn:messageEventDefinition id="MessageEventDefinition_0k9vzh8" messageRef="Message_35pptt1" camunda:expression="${notificationService.sendSuccess(orderId,execution.processInstanceId)}" />
       </bpmn:endEvent>
       <bpmn:callActivity id="Activity_0wdz8t5" name="Payment Process" calledElement="Process_Payment">
         <bpmn:extensionElements>
@@ -98,7 +98,7 @@
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${orderStatus==true}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_103pyhb" name="Order Cancelled" sourceRef="Gateway_1o3nbne" targetRef="Event_11g4nio">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${orderStatus=false}</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${orderStatus==false}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:intermediateThrowEvent id="Event_11g4nio">
       <bpmn:incoming>Flow_103pyhb</bpmn:incoming>
