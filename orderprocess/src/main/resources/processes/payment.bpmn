@@ -46,8 +46,12 @@
     <bpmn:endEvent id="Event_1e7c1ie">
       <bpmn:incoming>Flow_1ncr162</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="Flow_1ncr162" sourceRef="Gateway_1lqz22s" targetRef="Event_1e7c1ie" />
-    <bpmn:sequenceFlow id="Flow_1sbtk4d" sourceRef="Gateway_1lqz22s" targetRef="Event_0xaqzdn" />
+    <bpmn:sequenceFlow id="Flow_1ncr162" sourceRef="Gateway_1lqz22s" targetRef="Event_1e7c1ie">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentStatus==true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1sbtk4d" sourceRef="Gateway_1lqz22s" targetRef="Event_0xaqzdn">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentStatus==false}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:intermediateThrowEvent id="Event_0xaqzdn">
       <bpmn:incoming>Flow_1sbtk4d</bpmn:incoming>
       <bpmn:outgoing>Flow_1hfq0qn</bpmn:outgoing>
@@ -60,13 +64,13 @@
     <bpmn:boundaryEvent id="Event_07bm24y" attachedToRef="Activity_0je9ofd">
       <bpmn:compensateEventDefinition id="CompensateEventDefinition_1jzhwf4" />
     </bpmn:boundaryEvent>
-    <bpmn:task id="Activity_0xgag93" name="Refund Payment" isForCompensation="true" />
     <bpmn:sequenceFlow id="Flow_041ulqs" sourceRef="Activity_19lk3pw" targetRef="Activity_0nuk4q8" />
     <bpmn:sequenceFlow id="Flow_1667bu7" sourceRef="Activity_0nuk4q8" targetRef="Activity_1wnxxec" />
     <bpmn:serviceTask id="Activity_0nuk4q8" name="Calculate Net Amount" camunda:delegateExpression="${calculateNetAmountDelegate}">
       <bpmn:incoming>Flow_041ulqs</bpmn:incoming>
       <bpmn:outgoing>Flow_1667bu7</bpmn:outgoing>
     </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_0xgag93" name="Refund Payment" isForCompensation="true" camunda:delegateExpression="${refundPaymentDelegate}" />
     <bpmn:association id="Association_00h7j4t" associationDirection="One" sourceRef="Event_07bm24y" targetRef="Activity_0xgag93" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
@@ -82,10 +86,6 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_1ddyfmu_di" bpmnElement="Event_1ddyfmu" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
         <dc:Bounds x="1202" y="292" width="36" height="36" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0xgag93_di" bpmnElement="Activity_0xgag93" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
-        <dc:Bounds x="1010" y="270" width="100" height="80" />
-        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_123dniz_di" bpmnElement="Activity_0je9ofd" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
         <dc:Bounds x="1010" y="80" width="100" height="80" />
@@ -115,6 +115,9 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_114hump_di" bpmnElement="Event_114hump" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
         <dc:Bounds x="912" y="292" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1x378j4_di" bpmnElement="Activity_0xgag93" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="1010" y="270" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Association_00h7j4t_di" bpmnElement="Association_00h7j4t">
         <di:waypoint x="1060" y="178" />

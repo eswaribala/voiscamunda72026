@@ -22,13 +22,20 @@ public class PaymentPersistenceAdapter implements PaymentGatewayPort {
        long paymentId = Long.parseLong(faker.number().digits(10));// Generate a unique payment ID (you can use a sequence or UUID)
      PaymentEntity existingPaymentEntity=paymentJpaRepository.findById(paymentId)
              .orElse(null);
+     PaymentEntity newPaymentEntity=null;
         if(existingPaymentEntity==null) {
 
             PaymentEntity paymentEntity = new PaymentEntity(paymentId, orderId, amount, true,false);
-            paymentJpaRepository.save(paymentEntity);
+            newPaymentEntity=paymentJpaRepository.save(paymentEntity);
         }
-        log.info("Payment with Payment Id {} has been deducted for Order Id {}", paymentId, orderId);
-        return new Payment(paymentId, orderId, amount, true);
+        if(newPaymentEntity==null){
+
+            return new Payment(paymentId, orderId, amount, false);
+        }else {
+
+            log.info("Payment with Payment Id {} has been deducted for Order Id {}", paymentId, orderId);
+            return new Payment(paymentId, orderId, amount, true);
+        }
     }
 
     @Override
