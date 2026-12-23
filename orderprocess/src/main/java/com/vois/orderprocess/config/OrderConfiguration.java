@@ -1,5 +1,6 @@
 package com.vois.orderprocess.config;
 
+import com.vois.orderprocess.application.port.in.CancelOrderUseCase;
 import com.vois.orderprocess.application.port.in.SaveOrderUseCase;
 import com.vois.orderprocess.application.port.in.StartOrderUseCase;
 import com.vois.orderprocess.application.port.out.OrderRepositoryPort;
@@ -14,6 +15,11 @@ public class OrderConfiguration {
     @Bean
     public SaveOrderUseCase saveOrderUseCase(OrderRepositoryPort orderRepositoryPort) {
       return new OrderService(orderRepositoryPort);
+    }
+
+    @Bean
+    public CancelOrderUseCase cancelOrderUseCase(OrderRepositoryPort orderRepositoryPort) {
+        return new OrderService(orderRepositoryPort);
     }
 
     @Bean
