@@ -77,7 +77,7 @@
       <bpmn:sequenceFlow id="Flow_13j31wk" sourceRef="Activity_1ihsypd" targetRef="Event_1af70xe" />
       <bpmn:endEvent id="Event_1af70xe" name="Cancel Notification">
         <bpmn:incoming>Flow_13j31wk</bpmn:incoming>
-        <bpmn:messageEventDefinition id="MessageEventDefinition_0bzshnm" messageRef="Message_0n0m215" camunda:expression="${notificationService.sendCancellation(orderId)}" />
+        <bpmn:messageEventDefinition id="MessageEventDefinition_0bzshnm" messageRef="Message_0n0m215" camunda:expression="${notificationService.sendCancellation(orderId,execution.processInstanceId)}" />
       </bpmn:endEvent>
     </bpmn:subProcess>
     <bpmn:endEvent id="Event_14ced3q">

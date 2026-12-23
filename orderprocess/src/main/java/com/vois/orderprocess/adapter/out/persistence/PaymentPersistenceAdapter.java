@@ -31,7 +31,13 @@ public class PaymentPersistenceAdapter implements PaymentGatewayPort {
         if(newPaymentEntity==null){
 
             return new Payment(paymentId, orderId, amount, false);
-        }else {
+        }else if(newPaymentEntity.getAmount()>50000){
+
+            log.info("Payment with Payment Id {} has been deducted for Order Id {} but amount exceeds limit", paymentId, orderId);
+            return new Payment(paymentId, orderId, amount, false);
+        }
+
+        else {
 
             log.info("Payment with Payment Id {} has been deducted for Order Id {}", paymentId, orderId);
             return new Payment(paymentId, orderId, amount, true);
