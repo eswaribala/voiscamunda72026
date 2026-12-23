@@ -18,4 +18,12 @@ public class CamundaMessageAdapter implements NotificationPort {
                 .correlateStartMessage();
 
     }
+
+    @Override
+    public void sendCancellation(Notification notification) {
+        runtimeService.createMessageCorrelation("Message_Order_Cancel")
+                .setVariable("orderId", notification.orderId())
+                .setVariable("message", notification.message())
+                .correlateStartMessage();
+    }
 }

@@ -17,4 +17,9 @@ public class NotificationService implements SendNotificationUseCase {
     public void sendSuccess(long orderId) {
         notificationPort.sendSuccess(new Notification(orderId, "Transaction Success"));
     }
+
+    @Override
+    public void sendCancellation(long orderId) {
+        notificationPort.sendCancellation(new Notification(orderId, "Transaction Cancelled"));
+    }
 }
