@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="Definitions_Discount" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.38.1" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.23.0">
+  <decision id="Decision_Discount" name="Discount Decision">
+    <decisionTable id="DecisionTable_04547b1">
+      <input id="Input_1" label="Order Amount" camunda:inputVariable="orderAmount">
+        <inputExpression id="InputExpression_1" typeRef="integer">
+          <text></text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Discount Percentage" name="discount" typeRef="integer" />
+      <rule id="DecisionRule_11aj11a">
+        <inputEntry id="UnaryTests_102kxrq">
+          <text>&lt; 1000</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1pqhirq">
+          <text>0</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_15xouna">
+        <inputEntry id="UnaryTests_0u7504r">
+          <text>[1000..5000[</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0difn1m">
+          <text>5</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0ur56v2">
+        <inputEntry id="UnaryTests_0guxnbc">
+          <text>[5000..10000[</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0m6bjqv">
+          <text>10</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1fb99x4">
+        <inputEntry id="UnaryTests_14pyiel">
+          <text>&gt;= 10000</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_04y5c5z">
+          <text>15</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape dmnElementRef="Decision_Discount">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
