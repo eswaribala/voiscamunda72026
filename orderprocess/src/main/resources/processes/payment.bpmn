@@ -27,7 +27,7 @@
     <bpmn:sequenceFlow id="Flow_0ytxzl8" sourceRef="Gateway_1wefptg" targetRef="Activity_0je9ofd">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${orderConfirmation==true}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:serviceTask id="Activity_0je9ofd" name="Payment Gateway Deduct Payment Amount">
+    <bpmn:serviceTask id="Activity_0je9ofd" name="Payment Gateway Deduct Payment Amount" camunda:delegateExpression="${paymentGatewayDelegate}">
       <bpmn:incoming>Flow_0ytxzl8</bpmn:incoming>
       <bpmn:outgoing>Flow_02lg2ho</bpmn:outgoing>
     </bpmn:serviceTask>

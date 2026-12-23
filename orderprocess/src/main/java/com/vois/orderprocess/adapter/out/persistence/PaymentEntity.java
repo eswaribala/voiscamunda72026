@@ -21,6 +21,10 @@ public class PaymentEntity {
     private long orderId;
     @Column(name="amount")
     private double amount;
-    @Column(name="status")
-    private boolean status;
+    @Column(name="payment_status")
+    private boolean paymentStatus;
+    @Column(name="refund_status")
+    private boolean refundStatus;
+
+
 }
