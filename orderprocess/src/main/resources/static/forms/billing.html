@@ -4,69 +4,65 @@ by setting the formKey of a BPMN Start Event to:
 embedded:/forms/billing.html
 -->
 <form class="form-horizontal">
-    <h3>Add Order</h3>
+    <h3>Billing Information</h3>
     <div class="form-group">
         <label for="orderId">Order ID:</label>
-        <input type="text" class="form-control" id="orderId"
-               placeholder="Enter order ID"
+        <input type="number" class="form-control" id="orderId"
                cam-variable-name="orderId"
-               cam-variable-type="Long" required>
+               cam-variable-type="Long" readonly>
     </div>
     <div class="form-group">
         <label for="customerId">Customer ID:</label>
         <input type="text" class="form-control" id="customerId"
-               placeholder="Enter customer ID"
                cam-variable-name="customerId"
-               cam-variable-type="String" required>
+               cam-variable-type="String" readonly>
     </div>
     <div class="form-group">
         <label for="customerName">Customer Name:</label>
         <input type="text" class="form-control" id="customerName"
-               placeholder="Enter customer name"
                cam-variable-name="customerName"
-               cam-variable-type="String" required>
+               cam-variable-type="String" readonly>
     </div>
     <div class="form-group">
         <label for="productId">Product ID:</label>
         <input type="text" class="form-control" id="productId"
-               placeholder="Enter product ID"
                cam-variable-name="productId"
-               cam-variable-type="String" required>
+               cam-variable-type="String" readonly>
     </div>
     <div class="form-group">
         <label for="productName">Product Name:</label>
         <input type="text" class="form-control" id="productName"
-               placeholder="Enter product name"
                cam-variable-name="productName"
-               cam-variable-type="String" required>
+               cam-variable-type="String" readonly>
     </div>
     <div class="form-group">
         <label for="price">Price:</label>
         <input type="text" class="form-control" id="price"
-               placeholder="Enter price"
                cam-variable-name="price"
-               cam-variable-type="Double" required>
+               cam-variable-type="Double" readonly>
     </div>
     <div class="form-group">
         <label for="quantity">Quantity:</label>
         <input type="text" class="form-control" id="quantity"
-               placeholder="Enter quantity"
                cam-variable-name="quantity"
-               cam-variable-type="Integer" required>
+               cam-variable-type="Integer" readonly>
     </div>
     <div class="form-group">
         <label for="orderAmount">Order Amount:</label>
         <input type="text" class="form-control" id="orderAmount"
-               placeholder="Enter order amount"
                cam-variable-name="orderAmount"
-               cam-variable-type="Double" required>
+               cam-variable-type="Double" readonly>
     </div>
     <div class="form-group">
         <label for="discount">Discount Percentage:</label>
         <input type="text" class="form-control" id="discount"
-               placeholder="Enter discount"
                cam-variable-name="discount"
-               cam-variable-type="Double" required>
+               cam-variable-type="Double" readonly>
     </div>
-
+    <div class="form-group">
+        <label for="netAmount">Net Amount:</label>
+        <input type="text" class="form-control" id="netAmount"
+               cam-variable-name="netAmount"
+               cam-variable-type="Double" readonly>
+    </div>
 </form>
