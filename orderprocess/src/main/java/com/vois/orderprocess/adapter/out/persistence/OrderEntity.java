@@ -30,4 +30,6 @@ public class OrderEntity {
     double price;
     @Column(name="quantity")
     int quantity;
+    @Column(name="status",length=20)
+    String status;
 }

@@ -2,9 +2,11 @@ package com.vois.orderprocess.adapter.out.persistence;
 
 import com.vois.orderprocess.application.port.out.OrderRepositoryPort;
 import com.vois.orderprocess.domain.model.Order;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 @Component
+@Slf4j
 public class OrderPersistenceAdapter implements OrderRepositoryPort {
     private final OrderJpaRepository orderJpaRepository;
     public OrderPersistenceAdapter(OrderJpaRepository orderJpaRepository) {
@@ -22,5 +24,17 @@ public class OrderPersistenceAdapter implements OrderRepositoryPort {
         orderEntity.setQuantity(order.quantity());
          this.orderJpaRepository.saveAndFlush(orderEntity);
         return order;
+    }
+
+    @Override
+    public void cancelOrder(long orderId) {
+        this.orderJpaRepository.findById(orderId).ifPresentOrElse(orderEntity -> {
+            orderEntity.setStatus("Cancelled");
+            this.orderJpaRepository.saveAndFlush(orderEntity);
+            log.info("Order with Order Id {} has been cancelled", orderId);
+        }, () -> {
+            log.warn("Order with Order Id {} not found", orderId);
+            throw new RuntimeException("Order with Order Id " + orderId + " not found");
+        });
     }
 }
