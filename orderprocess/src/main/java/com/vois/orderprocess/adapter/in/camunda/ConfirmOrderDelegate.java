@@ -13,7 +13,7 @@ public class ConfirmOrderDelegate implements JavaDelegate {
     public void execute(DelegateExecution execution) throws Exception {
 
         double price = ((Number) execution.getVariable("price")).doubleValue();
-        if (price < 1000000) {
+        if (price < 100000) {
             execution.setVariable("orderStatus", true);
             log.info("Order Confirmed Successfully for Order Id {}", execution.getVariable("orderId"));
         } else {
