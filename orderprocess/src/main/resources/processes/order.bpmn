@@ -37,10 +37,10 @@
       </bpmn:exclusiveGateway>
       <bpmn:sequenceFlow id="Flow_0foyj8r" sourceRef="Activity_0wdz8t5" targetRef="Gateway_1igybc6" />
       <bpmn:sequenceFlow id="Flow_0sub5hk" name="Transaction Success" sourceRef="Gateway_1igybc6" targetRef="Event_086kh5e">
-        <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${transaction=="success"}</bpmn:conditionExpression>
+        <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentStatus==true}</bpmn:conditionExpression>
       </bpmn:sequenceFlow>
       <bpmn:sequenceFlow id="Flow_0zm4er0" name="Transaction Failure" sourceRef="Gateway_1igybc6" targetRef="Event_101tc4c">
-        <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${transaction=="failure"}</bpmn:conditionExpression>
+        <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentStatus=="false"}</bpmn:conditionExpression>
       </bpmn:sequenceFlow>
       <bpmn:endEvent id="Event_101tc4c" name="Transaction Failed">
         <bpmn:incoming>Flow_0zm4er0</bpmn:incoming>
@@ -48,7 +48,7 @@
       </bpmn:endEvent>
       <bpmn:endEvent id="Event_086kh5e" name="Transaction Successful">
         <bpmn:incoming>Flow_0sub5hk</bpmn:incoming>
-        <bpmn:messageEventDefinition id="MessageEventDefinition_0k9vzh8" messageRef="Message_35pptt1" />
+        <bpmn:messageEventDefinition id="MessageEventDefinition_0k9vzh8" messageRef="Message_35pptt1" camunda:expression="${notificationService.sendSuccess(orderId)}" />
       </bpmn:endEvent>
       <bpmn:callActivity id="Activity_0wdz8t5" name="Payment Process" calledElement="Process_Payment">
         <bpmn:extensionElements>
@@ -70,7 +70,7 @@
         <bpmn:outgoing>Flow_053mqta</bpmn:outgoing>
       </bpmn:startEvent>
       <bpmn:sequenceFlow id="Flow_053mqta" sourceRef="Event_05dxka2" targetRef="Activity_1ihsypd" />
-      <bpmn:serviceTask id="Activity_1ihsypd" name="Order Cancellation" camunda:delegateExpression="${orderCancellationDelegate}">
+      <bpmn:serviceTask id="Activity_1ihsypd" name="Order Cancellation" camunda:delegateExpression="${cancelOrderDelegate}">
         <bpmn:incoming>Flow_053mqta</bpmn:incoming>
         <bpmn:outgoing>Flow_13j31wk</bpmn:outgoing>
       </bpmn:serviceTask>
