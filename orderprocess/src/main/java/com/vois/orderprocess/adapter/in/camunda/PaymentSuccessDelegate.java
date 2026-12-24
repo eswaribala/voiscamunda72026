@@ -32,7 +32,7 @@ public class PaymentSuccessDelegate implements JavaDelegate {
         PaymentEvent paymentEvent = new PaymentEvent(
                 eventId,
                 orderId,
-                Long.parseLong(processInstanceId),
+                processInstanceId,
                 amount,
                 paymentSuccessful ? "SUCCESS" : "FAILED",
                 eventType,
