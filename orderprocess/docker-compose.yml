@@ -54,30 +54,30 @@ services:
       - vois-network
 
 #  # NEW - Keycloak OAuth2 Server
-#  keycloak:
-#    image: quay.io/keycloak/keycloak:26.4
-#    container_name: vois-keycloak
-#    restart: unless-stopped
-#
-#    command: start-dev
-#
-#    environment:
-#      KC_BOOTSTRAP_ADMIN_USERNAME: admin
-#      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
-#      KC_HOSTNAME: http://localhost:8180
-#
-#    ports:
-#      - "127.0.0.1:8180:8080"
-#
-#    volumes:
-#      - keycloak_data:/opt/keycloak/data
-#
-#    networks:
-#      - vois-network
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    container_name: vois-keycloak
+    restart: unless-stopped
+
+    command: start-dev
+
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: http://localhost:8180
+
+    ports:
+      - "127.0.0.1:8180:8080"
+
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+
+    networks:
+      - vois-network
 
 volumes:
   postgres_data:
-  #keycloak_data:
+  keycloak_data:
 
 networks:
   vois-network:
