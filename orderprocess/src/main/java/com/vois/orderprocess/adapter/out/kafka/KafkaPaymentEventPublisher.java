@@ -5,10 +5,10 @@ import com.vois.orderprocess.domain.model.PaymentEvent;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
-
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
 @Component
@@ -23,18 +23,7 @@ public class KafkaPaymentEventPublisher implements PaymentEventPublisherPort {
         this.kafkaTemplate = kafkaTemplate;
     }
     @Override
-    public void publishPaymentEvent(PaymentEvent event) {
-      try{
-            kafkaTemplate.send(topicName, String.valueOf(event.orderId()), event)
-                    .get(10, TimeUnit.SECONDS);
-
-            log.info("Payment event published successfully: {}", event);
-        } catch (InterruptedException | ExecutionException e) {
-            throw new RuntimeException("Failed to publish payment event", e);
-      } catch (TimeoutException e) {
-          throw new RuntimeException(e);
-      }
-
-
+    public CompletableFuture<SendResult<String, PaymentEvent>> publishPaymentEvent(PaymentEvent event) {
+           return  kafkaTemplate.send(topicName, String.valueOf(event.orderId()), event);
     }
 }
