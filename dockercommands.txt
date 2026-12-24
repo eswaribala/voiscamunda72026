@@ -2,3 +2,6 @@
 go to folder c:\voiskafka
 docker network create vois-network
 docker compose up -d
+#deploy db and application
+docker compose up -d --build --no-deps orderprocess
+docker compose up -d postgres
