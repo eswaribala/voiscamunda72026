@@ -77,7 +77,7 @@ services:
 
 volumes:
   postgres_data:
-  keycloak_data:
+  #keycloak_data:
 
 networks:
   vois-network:
