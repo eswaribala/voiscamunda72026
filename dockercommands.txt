@@ -1,0 +1,4 @@
+#deploy kafka
+go to folder c:\voiskafka
+docker network create vois-network
+docker compose up -d
