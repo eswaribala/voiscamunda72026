@@ -6,3 +6,10 @@ docker compose up -d
 #go to application folder
 docker compose up -d --build --no-deps orderprocess
 docker compose up -d postgres
+#key cloak server deployment
+docker compose up -d keycloak
+http://localhost:7070/api/security/me?utm_source=chatgpt.com
+
+postman
+http://localhost:8180/realms/master/protocol/openid-connect/token
+http://localhost:7070/api/security/me   -- with bearer token
