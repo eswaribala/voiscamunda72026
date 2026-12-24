@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.TopicBuilder;
 
 @Configuration
-public class KakaTopicConfig {
+public class KafkaTopicConfig {
     //create new topic for payment event
     @Value("${app.kafka.topic.payment-successful}")
     private String paymentSuccessTopic;
